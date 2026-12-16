@@ -1,73 +1,32 @@
-<p align="center"><img src="../../docs/assets/noema.svg" width="76" height="76" alt=""></p>
+<p align="center"><img src="../assets/noema.svg" width="76" height="76" alt="Noema logo"></p>
 
 <h1 align="center">Noema TUI</h1>
 
 <p align="center"><strong>NOEMA</strong> &nbsp;·&nbsp; Nested, Ontology-guided Engineering Methods Architecture</p>
-<p align="center"><samp>En cours de conception</samp></p>
+<p align="center"><samp>Processus d’ingénierie explicites</samp></p>
 <p align="center"><a href="https://github.com/blentry/noema/blob/main/docs/i18n/README.fr.md">Noyau</a> &nbsp; / &nbsp; <a href="https://github.com/blentry/noema-components/blob/main/docs/i18n/README.fr.md">Composants</a> &nbsp; / &nbsp; <strong>Visionneuse en mode terminal</strong></p>
 
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="../../docs/i18n/README.zh-CN.md">简体中文</a> · <a href="../../docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="../../docs/i18n/README.ja.md">日本語</a> · <a href="../../docs/i18n/README.ko.md">한국어</a><br>
-  <a href="../../docs/i18n/README.es.md">Español</a> · <strong>Français</strong> · <a href="../../docs/i18n/README.de.md">Deutsch</a> · <a href="../../docs/i18n/README.pt-BR.md">Português</a> · <a href="../../docs/i18n/README.ru.md">Русский</a>
+  <a href="../../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
+  <a href="README.es.md">Español</a> · <strong>Français</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a>
 </p>
 
 ---
 
-**Retrouvez dans le terminal les travaux qui étayent une réponse d’ingénierie.**
+**Une vue terminal du travail d’ingénierie explicite et de ses preuves.**
 
-La visionneuse envisagée suit une question depuis l’objectif initial jusqu’aux contrôles individuels, en passant par les modifications et les exécutions. L’ingénieur prend ses décisions dans Codex. La visionneuse consulte les mêmes données du projet.
+Ce dépôt définit le contrat de conception du visualiseur. Il ne fournit pas d’application installable. Le noyau Noema permet d’exécuter les processus et de consulter leurs enregistrements.
 
-> [!NOTE]
-> Ce dépôt décrit la conception et l’interface. L’application pour terminal n’est pas encore disponible à l’installation. Pour utiliser Noema dès maintenant, commencez par le noyau. [Démarrage rapide](https://github.com/blentry/noema/blob/main/docs/i18n/README.fr.md)
+Le visualiseur présente racine choisie, révisions, types et liaisons, appels réels, questions, artefacts, vérifications et sources réutilisées. Le noyau assure exécution, stockage, reprise et évaluation des preuves.
 
-## Un reçu dans le terminal
+Les questions distinguent `choice`, `fact`, `assumption` et `evidence`. État du processus, verdict et acceptation sont affichés séparément, avec les événements d’origine, conditions, conflits et références SHA-256 complètes.
 
-Cette maquette illustre une correction de prix. Les deux courbes de puissance proviennent de simulations antérieures. Seule la facture a été recalculée. [Comparaison avec et sans stockage](https://github.com/blentry/noema-components/tree/main/authoring/earth/storage-economic-comparison/)
+Les cinq entrées sont `open_project`, `discover`, `advance`, `inspect` et `operate`. Pour `advance`, `action` vaut `start`, `resume` ou `revise`, et `mode` vaut `preview` ou `run`. L’aperçu n’exécute aucun calcul scientifique.
 
-```text
-noema  /  Tarif révisé
+`operate` propose `inspect_lead` pour lire une source choisie, `select_lead` pour la sélectionner explicitement comme `reference`, `method` ou `evidence`, et `recheck` pour réévaluer les preuves enregistrées sans exécution scientifique. Sources et conditions sont conservées. Les affirmations du projet destinataire exigent leur propre évaluation applicable.
 
-  Coût net de l’énergie
-    Avec stockage    51.25
-    Sans stockage    51.00
-    Économies        −0.25
+Un registre SQLite local conserve exécutions, événements, questions et jugements. SHA-256 identifie les octets. Les calculs purs se réutilisent avec des contrats, entrées, code et environnement identiques. Les lectures et actions externes sont exécutées à nouveau. État physique et provenance simulée restent distincts.
 
-  completed    accepted = true
-  reused = 2   work = 1
-```
+## Documentation
 
-Le calcul a passé les contrôles. Avec le tarif révisé, le stockage entraîne encore un surcoût d’environ 0.25. Cette conclusion ne vaut que pour les courbes et les prix fournis.
-
-## Vues et sources
-
-| Vue | Source |
-| --- | --- |
-| Projet et questions en suspens | `open-project` · `inspect(task=...)` |
-| Modifications et réutilisation | `base` · `changes` · `work` · `reused` |
-| Méthodes et résultats antérieurs | `discover` · `history` · `explore` |
-| Choix fixes et ajustables | `study.rows` · `shared` · `per_scenario` · `adjustable` |
-| Plan et affectation des entrées | `positionRecord` · `stageInput` · `inputValues` |
-| Éléments probants par activité et par affirmation | `decisionRecord` · `returnedOutput` · `claimJudgment` |
-| Retraits et nouveaux éléments probants | `impact` · `recheck` · `current_decisions` |
-
-## Interpréter un résultat
-
-| Enregistrement | Signification |
-| --- | --- |
-| `ready` | Le plan a passé les contrôles de faisabilité. Son exécution peut encore être en attente. |
-| `partial` | Des résultats indépendants sont disponibles. La question initiale reste ouverte. |
-| `waiting / limit` | Vérifiez si un passage de relais est nécessaire, si une action est en attente ou si le budget est épuisé. |
-| `completed` | L’exécution est terminée. Consultez les résultats des contrôles et la décision d’acceptation. |
-| `accepted: true` | Les exigences énoncées sont satisfaites dans le périmètre consigné. |
-| `accepted: null` | L’évaluation globale reste en suspens. Certaines affirmations peuvent déjà être étayées. |
-
-Un contre-exemple peut trancher une question. La visionneuse devrait présenter ensemble la réponse, les éléments probants et leur portée. Elle devrait signaler les contradictions et les informations manquantes et distinguer les observations antérieures des nouvelles activités.
-
-## Contrat d’interface
-
-- Utilisez le même espace de travail et la même bibliothèque que Codex. À chaque appel, indiquez un chemin absolu dans `project_root`. Chaque projet possède son propre UUID.
-- Épinglez le reçu sélectionné. Avec `inspect(receipt=..., view="records")`, suivez chaque étape de `rounds` jusqu’aux plans et exécutions correspondants dans `plans` et `executions`. Affichez `coverage` séparément de la décision d’acceptation.
-- Avec `current=true`, comparez `then` et `now` pour chaque exécution dans `recheck`. Gardez visibles les évaluations initiales et l’IRI complet de chaque ressource.
-- Confiez au noyau la planification, la reprise, la persistance des données et l’évaluation des éléments probants. La visionneuse indique à l’ingénieur les passages de relais et les questions en suspens.
-
-[Architecture](https://github.com/blentry/noema/blob/main/docs/architecture/README.md) · [Référence MCP](https://github.com/blentry/noema/blob/main/docs/architecture/local-interfaces.md) · [Guide de création de composants](https://github.com/blentry/noema/blob/main/docs/architecture/knowledge-and-reuse.md) · [Éléments probants](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)
+[English](../../README.md) · [Design](../design.md) · [Core interfaces](https://github.com/blentry/noema/blob/main/docs/architecture/local-interfaces.md) · [Evidence](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)

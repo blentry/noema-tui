@@ -1,9 +1,9 @@
-<p align="center"><img src="docs/assets/noema.svg" width="76" height="76" alt=""></p>
+<p align="center"><img src="docs/assets/noema.svg" width="76" height="76" alt="Noema logo"></p>
 
 <h1 align="center">Noema TUI</h1>
 
 <p align="center"><strong>NOEMA</strong> &nbsp;·&nbsp; Nested, Ontology-guided Engineering Methods Architecture</p>
-<p align="center"><samp>Design stage</samp></p>
+<p align="center"><samp>Terminal viewer &nbsp; / &nbsp; Design contract</samp></p>
 <p align="center"><a href="https://github.com/blentry/noema">Core</a> &nbsp; / &nbsp; <a href="https://github.com/blentry/noema-components">Components</a> &nbsp; / &nbsp; <strong>Terminal viewer</strong></p>
 
 <p align="center">
@@ -13,61 +13,51 @@
 
 ---
 
-**A terminal view of the work behind an engineering answer.**
+**A terminal view of explicit engineering work and its evidence.**
 
-The proposed viewer follows one question from its original goal through changes, executions and individual checks. The engineer makes decisions in Codex. The viewer reads the same project records.
+This repository defines the viewer's design contract. An installable terminal application is not provided. Use the [Noema core](https://github.com/blentry/noema) to execute processes and inspect local records.
 
-> [!NOTE]
-> This repository describes the design and interface. There is no installable terminal application yet. Start with the core to use Noema today. [Quick start](https://github.com/blentry/noema)
+The viewer follows a selected `noema.component/1` definition through compilation, execution, questions, revisions and claim judgments. The core owns execution, persistence, recovery and evidence evaluation. The viewer displays those records faithfully.
 
-## A receipt in the terminal
+## A Run in the Terminal
 
-This layout sketch shows a price correction. The two power traces come from earlier simulations. Only the bill is new. [Storage comparison](https://github.com/blentry/noema-components/tree/main/authoring/earth/storage-economic-comparison/)
+This illustrative layout keeps process completion separate from the claim result.
 
 ```text
-noema  /  Revised tariff
+noema / Peak displacement
 
-  Net energy charges
-    Storage on     51.25
-    Storage off    51.00
-    Savings        −0.25
+  Process        completed
+  Peak           3 mm
+  Limit          2 mm
+  Claim          fail
+  Acceptance     violated
 
-  completed    accepted = true
-  reused = 2   work = 1
+  New work       limit_check
+  Reused         measure -> original event
 ```
 
-The calculation passed its checks. Storage still costs about 0.25 more under the revised tariff. That conclusion covers only the supplied traces and prices.
+Changing the limit can reuse an unchanged pure computation and rerun the check. A changed sample, program, contract or environment can require fresh work. Show the actual events and reuse links returned by the core.
 
-## Views and sources
+## Required Views
 
-| View | Source |
+| View | Content |
 | --- | --- |
-| Project and open questions | `open-project` · `inspect(task=...)` |
-| Changes and reuse | `base` · `changes` · `work` · `reused` |
-| Methods and prior results | `discover` · `history` · `explore` |
-| Fixed and adjustable choices | `study.rows` · `shared` · `per_scenario` · `adjustable` |
-| Plan and input bindings | `positionRecord` · `stageInput` · `inputValues` |
-| Activity and claim evidence | `decisionRecord` · `returnedOutput` · `claimJudgment` |
-| Withdrawals and new evidence | `impact` · `recheck` · `current_decisions` |
+| Project | Recent runs, selected libraries and local runtime profiles. |
+| Process | Explicit root, component revisions, calls, typed ports and input bindings. |
+| Execution | Step events, nested invocations, branches, iterations and checkpoints. |
+| Questions | Typed fact, choice, assumption and evidence requests with their context. |
+| Artifacts | Full SHA-256 references, original files, outputs and logs. |
+| Claims | Scope, arguments, premises, checks, verdict, conditions and conflicts. |
+| Revisions | Base run, changed inputs or definition, new work and actual reused events. |
+| Materials | Source identity, physical state and simulation mode. |
+| Leads | Selected workspace source, reference/method/evidence purpose and recorded reason. |
 
-## Reading a result
+## Interface Contract
 
-| Record | Meaning |
-| --- | --- |
-| `ready` | The plan passed feasibility checks. Execution may still be pending. |
-| `partial` | Independent work is available. The original question remains open. |
-| `waiting / limit` | Check for a handoff, a pending action or an exhausted budget. |
-| `completed` | The run finished. Read the checks and the acceptance record. |
-| `accepted: true` | The stated requirements were met within the recorded scope. |
-| `accepted: null` | The overall judgment remains open. Some claims may already be supported. |
+The core exposes `open_project`, `discover`, `advance`, `inspect` and `operate` through MCP and the CLI. Discovery returns candidates for explicit selection. `advance` uses `action="start"`, `"resume"` or `"revise"`, with `mode="preview"` or `"run"`.
 
-A counterexample can settle a question. The viewer should show the answer, the evidence and its scope together, including conflicts, missing information and the distinction between earlier observations and fresh activities.
+Through `operate`, `inspect_lead` reads a selected source, `select_lead` records its reference, method or evidence purpose, and `recheck` reassesses recorded support without executing scientific code. Display transferred evidence with its source, conditions and applicability limits. A receiving claim requires its own applicable assessment.
 
-## Interface contract
+Keep run IDs stable in navigation. Follow actual events and artifact references. Display `pass`, `fail`, `conditional`, `unknown` and `conflict` separately. A chosen method and a completed process each have their own meaning alongside scientific evidence.
 
-- Use the same workspace and library as Codex. Supply an absolute `project_root` on every call. Projects have distinct UUIDs.
-- Pin the selected receipt. With `inspect(receipt=..., view="records")`, follow `rounds` to their actual `plans` and `executions`. Show `coverage` separately from acceptance.
-- With `current=true`, compare `then` and `now` for each execution in `recheck`. Keep original judgments and complete material IRIs visible.
-- Leave planning, recovery, persistence and evidence evaluation to the core. The viewer displays handoffs and outstanding questions for the engineer.
-
-[Architecture](https://github.com/blentry/noema/blob/main/docs/architecture/README.md) · [MCP reference](https://github.com/blentry/noema/blob/main/docs/architecture/local-interfaces.md) · [Authoring guide](https://github.com/blentry/noema/blob/main/docs/architecture/knowledge-and-reuse.md) · [Evidence](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)
+[Viewer design](docs/design.md) · [Core interfaces](https://github.com/blentry/noema/blob/main/docs/architecture/local-interfaces.md) · [Evidence](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)
